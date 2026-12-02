@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZipReader and ZipInfo · ZipStoreLib</title>
+<meta name="description" content="Open, list, read and extract archives, and inspect, verify and compare them.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">Z</span>ZipStoreLib<small>ZIP archives for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Usage examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html">Functions and constants</a>
+<a href="api-zipwriter.html">ZipWriter</a>
+<a href="api-zipreader.html" class="cur">ZipReader and ZipInfo</a>
+</nav>
+<main>
+<article>
+<h1>ZipReader and ZipInfo</h1><p class="lead">Open, list, read and extract archives, and inspect, verify and compare them.</p>
+<h2 id="zipreader-class">ZipReader Class<a class="anchor" href="#zipreader-class">#</a></h2>
+<p>Read, inspect, and extract ZIP archives. The whole archive is loaded into memory.</p>
+<h3 id="open-close">Open / Close<a class="anchor" href="#open-close">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>open(cFileName)</code></td><td>Open a ZIP file from disk; returns true on success (prints an error otherwise)</td></tr><tr><td><code>openData(cZipData)</code></td><td>Open a ZIP archive from a string; returns true on success</td></tr><tr><td><code>close()</code></td><td>Close the archive and free its data</td></tr><tr><td><code>isOpen()</code></td><td>Check if an archive is open</td></tr></tbody></table></div>
+<h3 id="query-contents">Query Contents<a class="anchor" href="#query-contents">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>count()</code></td><td>Number of entries</td></tr><tr><td><code>fileList()</code></td><td>List of ZIP paths</td></tr><tr><td><code>comment()</code></td><td>Archive comment</td></tr><tr><td><code>exists(cZipPath)</code></td><td>Check if an entry exists</td></tr><tr><td><code>indexOf(cZipPath)</code></td><td>Index of an entry, 1-based (0 if not found)</td></tr><tr><td><code>entry(cZipPath)</code></td><td>Entry information (see below); <code>[]</code> if not found</td></tr><tr><td><code>entryAt(nIndex)</code></td><td>Entry information by index; <code>[]</code> if out of range</td></tr><tr><td><code>printContents()</code></td><td>Print a table of the entries</td></tr></tbody></table></div>
+<h3 id="entry-information">Entry Information<a class="anchor" href="#entry-information">#</a></h3>
+<p><code>entry()</code> and <code>entryAt()</code> return a list with these keys:</p>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody><tr><td><code>:zipPath</code></td><td>Path inside the archive (folders end with <code>/</code>)</td></tr><tr><td><code>:method</code></td><td>Compression method (<code>ZIP_METHOD_STORED</code> or <code>ZIP_METHOD_DEFLATE</code>)</td></tr><tr><td><code>:crc32</code></td><td>CRC32 checksum</td></tr><tr><td><code>:compSize</code></td><td>Size inside the archive in bytes</td></tr><tr><td><code>:size</code></td><td>Original size in bytes</td></tr><tr><td><code>:dosTime</code>, <code>:dosDate</code></td><td>Date and time in DOS format</td></tr><tr><td><code>:dateTime</code></td><td>Date and time as <code>YYYY-MM-DD HH:MM:SS</code></td></tr><tr><td><code>:localOffset</code></td><td>Offset of the local file header</td></tr><tr><td><code>:comment</code></td><td>Entry comment</td></tr></tbody></table></div>
+<h3 id="read-and-extract">Read and Extract<a class="anchor" href="#read-and-extract">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>content(cZipPath)</code></td><td>Return the content of an entry as a string</td></tr><tr><td><code>contentAt(nIndex)</code></td><td>Return the content of an entry by index</td></tr><tr><td><code>extractFile(cZipPath, cDestPath)</code></td><td>Extract one entry to a file (parent folders are created); returns true on success</td></tr><tr><td><code>extractAll(cDestFolder)</code></td><td>Extract all entries to a folder; returns true if every entry was extracted</td></tr><tr><td><code>verify()</code></td><td>Return true if every entry can be read and its CRC32 matches</td></tr><tr><td><code>verifyAt(nIndex)</code></td><td>Same as <code>verify()</code> for one entry</td></tr></tbody></table></div>
+<p><code>content()</code> and <code>contentAt()</code> return <code>NULL</code> (an empty string) when the entry is not found or cannot be read, which is the same value as an empty file. Use <code>exists()</code> and <code>verifyAt()</code> when you need to tell them apart.</p>
+<p>Every entry that is read is checked against its size and CRC32; a mismatch prints an error. <code>extractAll()</code> skips entries with absolute paths or <code>..</code> segments (and returns false), so an archive cannot write outside the destination folder.</p>
+<p>Entries compressed by other tools (DEFLATE) are listed with their information, but their content cannot be read: reading them prints an error.</p>
+<h2 id="zipinfo-class">ZipInfo Class<a class="anchor" href="#zipinfo-class">#</a></h2>
+<p>Print reports about ZIP files. Each method returns false if a file cannot be opened.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>inspect(cFileName)</code></td><td>Print the entry count, archive comment and contents table</td></tr><tr><td><code>verify(cFileName)</code></td><td>Print <code>OK</code> or <code>FAILED</code> for each entry; returns true if all entries pass</td></tr><tr><td><code>compare(cFileName1, cFileName2)</code></td><td>Print the entries found in only one archive, and the entries whose CRC32 or size differ</td></tr></tbody></table></div>
+<div class="pager"><a href="api-zipwriter.html"><small>Previous</small>ZipWriter</a><span></span></div>
+<footer class="site">ZipStoreLib - ZIP archives for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

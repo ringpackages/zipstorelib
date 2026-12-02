@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage examples · ZipStoreLib</title>
+<meta name="description" content="Archive source code, read a configuration from a ZIP, modify a ZIP, work in memory, verify and compare archives.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">Z</span>ZipStoreLib<small>ZIP archives for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html" class="cur">Usage examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html">Functions and constants</a>
+<a href="api-zipwriter.html">ZipWriter</a>
+<a href="api-zipreader.html">ZipReader and ZipInfo</a>
+</nav>
+<main>
+<article>
+<h1>Usage examples</h1><p class="lead">Archive source code, read a configuration from a ZIP, modify a ZIP, work in memory, verify and compare archives.</p>
+<h2 id="example-1-archive-source-code">Example 1: Archive Source Code<a class="anchor" href="#example-1-archive-source-code">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">setComment</span>(<span class="s">"Source code backup - v1.0"</span>)
+oZip.<span class="f">addFolder</span>(<span class="s">"src"</span>, <span class="s">"myapp/src"</span>)
+oZip.<span class="f">addFile</span>(<span class="s">"myapp/README.md"</span>, <span class="s">"README.md"</span>)
+oZip.<span class="f">save</span>(<span class="s">"myapp-v1.0.zip"</span>)</code></pre></div>
+<h2 id="example-2-read-configuration-from-a-zip">Example 2: Read Configuration from a ZIP<a class="anchor" href="#example-2-read-configuration-from-a-zip">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"app-config.zip"</span>)
+	<span class="k">if</span> oReader.<span class="f">exists</span>(<span class="s">"settings.ini"</span>)
+		? oReader.<span class="f">content</span>(<span class="s">"settings.ini"</span>)
+	<span class="k">ok</span>
+	oReader.<span class="f">close</span>()
+<span class="k">ok</span></code></pre></div>
+<h2 id="example-3-modify-a-zip-read-and-rewrite">Example 3: Modify a ZIP (Read and Rewrite)<a class="anchor" href="#example-3-modify-a-zip-read-and-rewrite">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+oReader.<span class="f">open</span>(<span class="s">"original.zip"</span>)
+
+oWriter = <span class="k">new</span> <span class="t">ZipWriter</span>
+nCount = oReader.<span class="f">count</span>()
+<span class="k">for</span> nEntry = <span class="n">1</span> <span class="k">to</span> nCount
+	cZipPath = oReader.<span class="f">entryAt</span>(nEntry)[:zipPath]
+	cContent = oReader.<span class="f">contentAt</span>(nEntry)
+	<span class="k">if</span> cZipPath = <span class="s">"config.txt"</span>
+		cContent = <span class="s">"updated=true"</span> + nl + cContent
+	<span class="k">ok</span>
+	oWriter.<span class="f">addData</span>(cZipPath, cContent)
+<span class="k">next</span>
+oWriter.<span class="f">addData</span>(<span class="s">"changelog.txt"</span>, <span class="s">"v1.1 - Updated config"</span>)
+oWriter.<span class="f">save</span>(<span class="s">"modified.zip"</span>)
+oReader.<span class="f">close</span>()</code></pre></div>
+<h2 id="example-4-in-memory-zip-no-disk-io">Example 4: In-Memory ZIP (No Disk I/O)<a class="anchor" href="#example-4-in-memory-zip-no-disk-io">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">addData</span>(<span class="s">"data.json"</span>, <span class="s">'{"name": "Ring"}'</span>)
+cZipData = oZip.<span class="f">build</span>()
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+oReader.<span class="f">openData</span>(cZipData)
+? oReader.<span class="f">content</span>(<span class="s">"data.json"</span>)
+oReader.<span class="f">close</span>()</code></pre></div>
+<h2 id="example-5-verify-and-compare-archives">Example 5: Verify and Compare Archives<a class="anchor" href="#example-5-verify-and-compare-archives">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+oInfo = <span class="k">new</span> <span class="t">ZipInfo</span>
+oInfo.<span class="f">inspect</span>(<span class="s">"backup.zip"</span>)
+<span class="k">if</span> oInfo.<span class="f">verify</span>(<span class="s">"backup.zip"</span>)
+	? <span class="s">"All files verified!"</span>
+<span class="k">ok</span>
+oInfo.<span class="f">compare</span>(<span class="s">"version1.zip"</span>, <span class="s">"version2.zip"</span>)</code></pre></div>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">ZipStoreLib - ZIP archives for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

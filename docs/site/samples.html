@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples · ZipStoreLib</title>
+<meta name="description" content="The sample programs of the package.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">Z</span>ZipStoreLib<small>ZIP archives for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Usage examples</a>
+<a href="samples.html" class="cur">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html">Functions and constants</a>
+<a href="api-zipwriter.html">ZipWriter</a>
+<a href="api-zipreader.html">ZipReader and ZipInfo</a>
+</nav>
+<main>
+<article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>samples/UsingZipStoreLib</code>. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#test01createfromdataring"><code>test01_create_from_data.ring</code></a></td><td>Create a ZIP from in-memory data</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test01_create_from_data.ring">GitHub</a></td></tr><tr><td><a href="#test02quickzipdataring"><code>test02_quick_zip_data.ring</code></a></td><td>Quick ZIP from data</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test02_quick_zip_data.ring">GitHub</a></td></tr><tr><td><a href="#test03folderstructurering"><code>test03_folder_structure.ring</code></a></td><td>ZIP with folder structure</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test03_folder_structure.ring">GitHub</a></td></tr><tr><td><a href="#test04readarchivering"><code>test04_read_archive.ring</code></a></td><td>Read and inspect a ZIP file</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test04_read_archive.ring">GitHub</a></td></tr><tr><td><a href="#test05extractallring"><code>test05_extract_all.ring</code></a></td><td>Extract a ZIP to a folder</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test05_extract_all.ring">GitHub</a></td></tr><tr><td><a href="#test06extractfilering"><code>test06_extract_file.ring</code></a></td><td>Extract a single file</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test06_extract_file.ring">GitHub</a></td></tr><tr><td><a href="#test07crc32ring"><code>test07_crc32.ring</code></a></td><td>CRC32 checksum</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test07_crc32.ring">GitHub</a></td></tr><tr><td><a href="#test08inspectring"><code>test08_inspect.ring</code></a></td><td>ZIP inspection utility</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test08_inspect.ring">GitHub</a></td></tr><tr><td><a href="#test09archivecommentring"><code>test09_archive_comment.ring</code></a></td><td>ZIP with archive comment</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test09_archive_comment.ring">GitHub</a></td></tr><tr><td><a href="#test10largedataring"><code>test10_large_data.ring</code></a></td><td>Large data handling</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test10_large_data.ring">GitHub</a></td></tr><tr><td><a href="#test11filesondiskring"><code>test11_files_on_disk.ring</code></a></td><td>ZIP from files on disk</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test11_files_on_disk.ring">GitHub</a></td></tr><tr><td><a href="#test12inmemoryring"><code>test12_in_memory.ring</code></a></td><td>Build and read a ZIP in memory</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test12_in_memory.ring">GitHub</a></td></tr><tr><td><a href="#test13iterateentriesring"><code>test13_iterate_entries.ring</code></a></td><td>Iterate entries with details</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test13_iterate_entries.ring">GitHub</a></td></tr><tr><td><a href="#test14roundtripring"><code>test14_roundtrip.ring</code></a></td><td>Full roundtrip verification</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test14_roundtrip.ring">GitHub</a></td></tr><tr><td><a href="#test15quickzipunzipring"><code>test15_quick_zip_unzip.ring</code></a></td><td>Quick ZIP and unzip of files</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test15_quick_zip_unzip.ring">GitHub</a></td></tr><tr><td><a href="#test16zipfolderring"><code>test16_zip_folder.ring</code></a></td><td>ZIP a folder</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test16_zip_folder.ring">GitHub</a></td></tr><tr><td><a href="#test17verifycomparering"><code>test17_verify_compare.ring</code></a></td><td>Verify and compare archives</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test17_verify_compare.ring">GitHub</a></td></tr><tr><td><a href="#test18modifyarchivering"><code>test18_modify_archive.ring</code></a></td><td>Modify an archive (read and rewrite)</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test18_modify_archive.ring">GitHub</a></td></tr><tr><td><a href="#test19methodchainingring"><code>test19_method_chaining.ring</code></a></td><td>Method chaining</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test19_method_chaining.ring">GitHub</a></td></tr><tr><td><a href="#test20entrycommentsring"><code>test20_entry_comments.ring</code></a></td><td>Per-entry comments</td><td><a href="https://github.com/ringpackages/zipstorelib/blob/main/samples/UsingZipStoreLib/test20_entry_comments.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="source-code">Source code<a class="anchor" href="#source-code">#</a></h2>
+<h3 id="test01createfromdataring">test01_create_from_data.ring<a class="anchor" href="#test01createfromdataring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test01_create_from_data.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test01_create_from_data.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 1 - Create a ZIP from in-memory data
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 1: Create a ZIP from in-memory data</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 1: Creating ZIP from in-memory data..."</span>
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">addData</span>(<span class="s">"hello.txt"</span>, <span class="s">"Hello World from ZipStoreLib!"</span>)
+oZip.<span class="f">addData</span>(<span class="s">"numbers.txt"</span>, <span class="s">"1, 2, 3, 4, 5"</span>)
+oZip.<span class="f">addData</span>(<span class="s">"greeting.txt"</span>, <span class="s">"Welcome to the Ring programming language!"</span>)
+
+<span class="k">if</span> oZip.<span class="f">save</span>(<span class="s">"demo1_simple.zip"</span>)
+	? <span class="s">"  Created: demo1_simple.zip ("</span> + oZip.<span class="f">count</span>() + <span class="s">" files)"</span>
+<span class="k">else</span>
+	? <span class="s">"  Error creating ZIP file!"</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test02quickzipdataring">test02_quick_zip_data.ring<a class="anchor" href="#test02quickzipdataring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test02_quick_zip_data.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test02_quick_zip_data.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 2 - Quick ZIP from data
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 2: Quick ZIP from data</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 2: Quick ZIP from data..."</span>
+
+lResult = quickZipData(<span class="s">"demo2_quick.zip"</span>, [
+	[<span class="s">"readme.txt"</span>, <span class="s">"This is a quick ZIP demo."</span>],
+	[<span class="s">"data/config.txt"</span>, <span class="s">"setting1=value1"</span> + nl + <span class="s">"setting2=value2"</span>],
+	[<span class="s">"data/notes.txt"</span>, <span class="s">"Some notes go here."</span>]
+])
+
+<span class="k">if</span> lResult
+	? <span class="s">"  Created: demo2_quick.zip"</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test03folderstructurering">test03_folder_structure.ring<a class="anchor" href="#test03folderstructurering">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test03_folder_structure.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test03_folder_structure.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 3 - ZIP with folder structure
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 3: ZIP with folder structure</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 3: ZIP with folder structure..."</span>
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">addData</span>(<span class="s">"project/src/main.ring"</span>, <span class="s">'load "mylib.ring"'</span> + nl + nl + <span class="s">'sayHello("Ring")'</span> + nl)
+oZip.<span class="f">addData</span>(<span class="s">"project/src/mylib.ring"</span>, <span class="s">'func sayHello cName'</span> + nl + char(<span class="n">9</span>) + <span class="s">'? "Hello, " + cName + "!"'</span> + nl)
+oZip.<span class="f">addData</span>(<span class="s">"project/docs/README.md"</span>, <span class="s">"# My Ring Project"</span> + nl + nl + <span class="s">"A sample project."</span> + nl)
+oZip.<span class="f">addData</span>(<span class="s">"project/config.ini"</span>, <span class="s">"[app]"</span> + nl + <span class="s">"name=MyProject"</span> + nl + <span class="s">"version=1.0.0"</span> + nl)
+oZip.<span class="f">setComment</span>(<span class="s">"Created with ZipStoreLib"</span>)
+
+<span class="k">if</span> oZip.<span class="f">save</span>(<span class="s">"demo3_project.zip"</span>)
+	? <span class="s">"  Created: demo3_project.zip ("</span> + oZip.<span class="f">count</span>() + <span class="s">" files)"</span>
+	<span class="k">for</span> cFile <span class="k">in</span> oZip.<span class="f">fileList</span>()
+		? <span class="s">"    "</span> + cFile
+	<span class="k">next</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test04readarchivering">test04_read_archive.ring<a class="anchor" href="#test04readarchivering">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test04_read_archive.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test04_read_archive.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 4 - Read and inspect a ZIP file
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 4: Read and inspect a ZIP file</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 4: Reading and inspecting ZIP..."</span>
+
+<span class="c"># Create the ZIP file to read</span>
+quickZipData(<span class="s">"demo4_project.zip"</span>, [
+	[<span class="s">"project/src/main.ring"</span>, <span class="s">'? "Hello from Ring!"'</span>],
+	[<span class="s">"project/docs/README.md"</span>, <span class="s">"# My Ring Project"</span>],
+	[<span class="s">"project/config.ini"</span>, <span class="s">"[app]"</span> + nl + <span class="s">"name=MyProject"</span>]
+])
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo4_project.zip"</span>)
+	? <span class="s">"  Number of entries: "</span> + oReader.<span class="f">count</span>()
+	? <span class="s">"  Content of README.md: "</span> + oReader.<span class="f">content</span>(<span class="s">"project/docs/README.md"</span>)
+
+	<span class="k">if</span> oReader.<span class="f">exists</span>(<span class="s">"project/config.ini"</span>)
+		? <span class="s">"  config.ini exists in the archive"</span>
+	<span class="k">ok</span>
+
+	aEntry = oReader.<span class="f">entry</span>(<span class="s">"project/src/main.ring"</span>)
+	<span class="k">if</span> len(aEntry) &gt; <span class="n">0</span>
+		? <span class="s">"  main.ring size: "</span> + aEntry[:size] + <span class="s">" bytes"</span>
+		? <span class="s">"  main.ring date: "</span> + aEntry[:dateTime]
+	<span class="k">ok</span>
+	oReader.<span class="f">close</span>()
+<span class="k">else</span>
+	? <span class="s">"  Failed to open archive!"</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test05extractallring">test05_extract_all.ring<a class="anchor" href="#test05extractallring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test05_extract_all.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test05_extract_all.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 5 - Extract a ZIP to a folder
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 5: Extract a ZIP to a folder</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 5: Extracting ZIP to folder..."</span>
+
+<span class="c"># Create the ZIP file to extract</span>
+quickZipData(<span class="s">"demo5_project.zip"</span>, [
+	[<span class="s">"project/src/main.ring"</span>, <span class="s">'? "Hello from Ring!"'</span>],
+	[<span class="s">"project/docs/README.md"</span>, <span class="s">"# My Ring Project"</span>]
+])
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo5_project.zip"</span>)
+	<span class="k">if</span> oReader.<span class="f">extractAll</span>(<span class="s">"extracted_demo5"</span>)
+		? <span class="s">"  Extracted all files to 'extracted_demo5/'"</span>
+		<span class="k">if</span> fexists(<span class="s">"extracted_demo5/project/src/main.ring"</span>)
+			? <span class="s">"  Verified: project/src/main.ring exists"</span>
+		<span class="k">ok</span>
+		<span class="k">if</span> fexists(<span class="s">"extracted_demo5/project/docs/README.md"</span>)
+			? <span class="s">"  Verified: project/docs/README.md exists"</span>
+		<span class="k">ok</span>
+	<span class="k">ok</span>
+	oReader.<span class="f">close</span>()
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test06extractfilering">test06_extract_file.ring<a class="anchor" href="#test06extractfilering">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test06_extract_file.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test06_extract_file.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 6 - Extract a single file
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 6: Extract a single file</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 6: Extracting single file..."</span>
+
+<span class="c"># Create the ZIP file to extract from</span>
+quickZipData(<span class="s">"demo6_project.zip"</span>, [
+	[<span class="s">"project/config.ini"</span>, <span class="s">"[app]"</span> + nl + <span class="s">"name=MyProject"</span> + nl + <span class="s">"version=1.0.0"</span>],
+	[<span class="s">"project/readme.txt"</span>, <span class="s">"Read me"</span>]
+])
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo6_project.zip"</span>)
+	<span class="k">if</span> oReader.<span class="f">extractFile</span>(<span class="s">"project/config.ini"</span>, <span class="s">"extracted_config.ini"</span>)
+		? <span class="s">"  Extracted config.ini"</span>
+		? read(<span class="s">"extracted_config.ini"</span>)
+	<span class="k">ok</span>
+	oReader.<span class="f">close</span>()
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test07crc32ring">test07_crc32.ring<a class="anchor" href="#test07crc32ring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test07_crc32.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test07_crc32.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 7 - CRC32 checksum
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 7: CRC32 checksum</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 7: CRC32 checksum..."</span>
+
+cData = <span class="s">"The quick brown fox jumps over the lazy dog"</span>
+? <span class="s">"  Data     : "</span> + cData
+? <span class="s">"  CRC32    : "</span> + zipHex8(zipCRC32(cData))
+? <span class="s">"  Expected : 414FA339"</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test08inspectring">test08_inspect.ring<a class="anchor" href="#test08inspectring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test08_inspect.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test08_inspect.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 8 - ZIP inspection utility
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 8: ZIP inspection utility</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 8: ZIP inspection utility..."</span>
+? <span class="s">""</span>
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">setComment</span>(<span class="s">"Inspection demo"</span>)
+oZip.<span class="f">addData</span>(<span class="s">"docs/readme.txt"</span>, <span class="s">"Hello"</span>)
+oZip.<span class="f">addData</span>(<span class="s">"docs/license.txt"</span>, <span class="s">"MIT License"</span>)
+oZip.<span class="f">addEmptyFolder</span>(<span class="s">"images"</span>)
+oZip.<span class="f">save</span>(<span class="s">"demo8_inspect.zip"</span>)
+
+oInfo = <span class="k">new</span> <span class="t">ZipInfo</span>
+oInfo.<span class="f">inspect</span>(<span class="s">"demo8_inspect.zip"</span>)
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test09archivecommentring">test09_archive_comment.ring<a class="anchor" href="#test09archivecommentring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test09_archive_comment.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test09_archive_comment.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 9 - ZIP with archive comment
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 9: ZIP with archive comment</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 9: ZIP with comments..."</span>
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">setComment</span>(<span class="s">"This archive was created by ZipStoreLib"</span>)
+oZip.<span class="f">addData</span>(<span class="s">"info.txt"</span>, <span class="s">"Archive with a comment!"</span>)
+oZip.<span class="f">save</span>(<span class="s">"demo9_comment.zip"</span>)
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo9_comment.zip"</span>)
+	? <span class="s">"  Archive comment: "</span> + oReader.<span class="f">comment</span>()
+	oReader.<span class="f">close</span>()
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test10largedataring">test10_large_data.ring<a class="anchor" href="#test10largedataring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test10_large_data.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test10_large_data.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 10 - Large data handling
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 10: Large data handling</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 10: Large data handling..."</span>
+
+cLargeData = <span class="s">""</span>
+<span class="k">for</span> nLine = <span class="n">1</span> <span class="k">to</span> <span class="n">1000</span>
+	cLargeData += <span class="s">"Line "</span> + nLine + <span class="s">": This is a test line with some content."</span> + nl
+<span class="k">next</span>
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">addData</span>(<span class="s">"large_file.txt"</span>, cLargeData)
+oZip.<span class="f">addData</span>(<span class="s">"small_file.txt"</span>, <span class="s">"Small!"</span>)
+
+<span class="k">if</span> oZip.<span class="f">save</span>(<span class="s">"demo10_large.zip"</span>)
+	? <span class="s">"  Created ZIP with "</span> + len(cLargeData) + <span class="s">" bytes of data"</span>
+	oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+	<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo10_large.zip"</span>)
+		<span class="k">if</span> oReader.<span class="f">content</span>(<span class="s">"large_file.txt"</span>) = cLargeData
+			? <span class="s">"  Data integrity verified (extracted matches original)"</span>
+		<span class="k">else</span>
+			? <span class="s">"  WARNING: Data mismatch!"</span>
+		<span class="k">ok</span>
+		oReader.<span class="f">close</span>()
+	<span class="k">ok</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test11filesondiskring">test11_files_on_disk.ring<a class="anchor" href="#test11filesondiskring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test11_files_on_disk.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test11_files_on_disk.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 11 - ZIP from files on disk
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 11: ZIP from files on disk</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 11: ZIP from files on disk..."</span>
+
+write(<span class="s">"sample_file1.txt"</span>, <span class="s">"This is sample file 1"</span>)
+write(<span class="s">"sample_file2.txt"</span>, <span class="s">"This is sample file 2"</span>)
+write(<span class="s">"sample_data.csv"</span>, <span class="s">"Name,Age,City"</span> + nl + <span class="s">"Alice,30,NYC"</span> + nl + <span class="s">"Bob,25,LA"</span> + nl)
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">addFile</span>(<span class="s">"documents/file1.txt"</span>, <span class="s">"sample_file1.txt"</span>)
+oZip.<span class="f">addFile</span>(<span class="s">"documents/file2.txt"</span>, <span class="s">"sample_file2.txt"</span>)
+oZip.<span class="f">addFile</span>(<span class="s">"data/records.csv"</span>, <span class="s">"sample_data.csv"</span>)
+
+<span class="k">if</span> oZip.<span class="f">save</span>(<span class="s">"demo11_files.zip"</span>)
+	? <span class="s">"  Created: demo11_files.zip"</span>
+	oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+	<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo11_files.zip"</span>)
+		<span class="k">for</span> cFile <span class="k">in</span> oReader.<span class="f">fileList</span>()
+			? <span class="s">"    "</span> + cFile + <span class="s">" ("</span> + oReader.<span class="f">entry</span>(cFile)[:size] + <span class="s">" bytes)"</span>
+		<span class="k">next</span>
+		oReader.<span class="f">close</span>()
+	<span class="k">ok</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test12inmemoryring">test12_in_memory.ring<a class="anchor" href="#test12inmemoryring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test12_in_memory.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test12_in_memory.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 12 - Build and read a ZIP in memory
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 12: Build and read a ZIP in memory</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 12: Build ZIP in memory..."</span>
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">addData</span>(<span class="s">"memory.txt"</span>, <span class="s">"This ZIP was built entirely in memory!"</span>)
+cZipData = oZip.<span class="f">build</span>()
+? <span class="s">"  ZIP data size: "</span> + len(cZipData) + <span class="s">" bytes"</span>
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">openData</span>(cZipData)
+	? <span class="s">"  Extracted from memory: "</span> + oReader.<span class="f">content</span>(<span class="s">"memory.txt"</span>)
+	oReader.<span class="f">close</span>()
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test13iterateentriesring">test13_iterate_entries.ring<a class="anchor" href="#test13iterateentriesring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test13_iterate_entries.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test13_iterate_entries.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 13 - Iterate entries with details
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 13: Iterate entries with details</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 13: Iterating entries with details..."</span>
+
+quickZipData(<span class="s">"demo13_entries.zip"</span>, [
+	[<span class="s">"src/main.ring"</span>, <span class="s">'? "Hello from Ring!"'</span>],
+	[<span class="s">"docs/README.md"</span>, <span class="s">"# My Ring Project"</span>],
+	[<span class="s">"config.ini"</span>, <span class="s">"[app]"</span>]
+])
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo13_entries.zip"</span>)
+	nCount = oReader.<span class="f">count</span>()
+	<span class="k">for</span> nEntry = <span class="n">1</span> <span class="k">to</span> nCount
+		aEntry = oReader.<span class="f">entryAt</span>(nEntry)
+		? <span class="s">"  ["</span> + nEntry + <span class="s">"] "</span> + aEntry[:zipPath]
+		? <span class="s">"      Size  : "</span> + aEntry[:size] + <span class="s">" bytes"</span>
+		? <span class="s">"      CRC32 : "</span> + zipHex8(aEntry[:crc32])
+		? <span class="s">"      Date  : "</span> + aEntry[:dateTime]
+		<span class="k">if</span> aEntry[:method] = ZIP_METHOD_STORED
+			? <span class="s">"      Method: Stored"</span>
+		<span class="k">but</span> aEntry[:method] = ZIP_METHOD_DEFLATE
+			? <span class="s">"      Method: Deflate"</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	oReader.<span class="f">close</span>()
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test14roundtripring">test14_roundtrip.ring<a class="anchor" href="#test14roundtripring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test14_roundtrip.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test14_roundtrip.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 14 - Full roundtrip verification
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 14: Full roundtrip verification</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 14: Full roundtrip verification..."</span>
+
+aTestFiles = [
+	[<span class="s">"text/english.txt"</span>, <span class="s">"Hello World! This is a test."</span>],
+	[<span class="s">"text/arabic.txt"</span>, <span class="s">"مرحبا بالعالم"</span>],
+	[<span class="s">"text/numbers.txt"</span>, <span class="s">"3.14159265358979"</span>],
+	[<span class="s">"binary/bytes.bin"</span>, char(<span class="n">0</span>) + char(<span class="n">1</span>) + char(<span class="n">255</span>) + char(<span class="n">128</span>)],
+	[<span class="s">"empty/empty.txt"</span>, <span class="s">""</span>],
+	[<span class="s">"code/test.ring"</span>, <span class="s">'? "Hello from Ring!"'</span>]
+]
+
+quickZipData(<span class="s">"demo14_roundtrip.zip"</span>, aTestFiles)
+
+lAllPassed = <span class="k">true</span>
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo14_roundtrip.zip"</span>)
+	<span class="k">for</span> aItem <span class="k">in</span> aTestFiles
+		<span class="k">if</span> oReader.<span class="f">verifyAt</span>(oReader.<span class="f">indexOf</span>(aItem[<span class="n">1</span>])) <span class="k">and</span> oReader.<span class="f">content</span>(aItem[<span class="n">1</span>]) = aItem[<span class="n">2</span>]
+			? <span class="s">"  PASS: "</span> + aItem[<span class="n">1</span>]
+		<span class="k">else</span>
+			? <span class="s">"  FAIL: "</span> + aItem[<span class="n">1</span>]
+			lAllPassed = <span class="k">false</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	oReader.<span class="f">close</span>()
+<span class="k">else</span>
+	lAllPassed = <span class="k">false</span>
+<span class="k">ok</span>
+
+<span class="k">if</span> lAllPassed
+	? <span class="s">"  All roundtrip tests PASSED!"</span>
+<span class="k">else</span>
+	? <span class="s">"  Some tests FAILED!"</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test15quickzipunzipring">test15_quick_zip_unzip.ring<a class="anchor" href="#test15quickzipunzipring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test15_quick_zip_unzip.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test15_quick_zip_unzip.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 15 - Quick ZIP and unzip of files
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 15: Quick ZIP and unzip of files</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 15: quickZip() and quickUnzip()..."</span>
+
+write(<span class="s">"demo15_a.txt"</span>, <span class="s">"File A"</span>)
+write(<span class="s">"demo15_b.txt"</span>, <span class="s">"File B"</span>)
+
+<span class="c"># A file name keeps its name, a [zipPath, localPath] pair renames the file</span>
+<span class="k">if</span> quickZip(<span class="s">"demo15_quick.zip"</span>, [<span class="s">"demo15_a.txt"</span>, [<span class="s">"renamed/b.txt"</span>, <span class="s">"demo15_b.txt"</span>]])
+	? <span class="s">"  Created: demo15_quick.zip"</span>
+<span class="k">ok</span>
+
+<span class="k">if</span> quickUnzip(<span class="s">"demo15_quick.zip"</span>, <span class="s">"extracted_demo15"</span>)
+	? <span class="s">"  Extracted to 'extracted_demo15/'"</span>
+	? <span class="s">"  demo15_a.txt  : "</span> + read(<span class="s">"extracted_demo15/demo15_a.txt"</span>)
+	? <span class="s">"  renamed/b.txt : "</span> + read(<span class="s">"extracted_demo15/renamed/b.txt"</span>)
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test16zipfolderring">test16_zip_folder.ring<a class="anchor" href="#test16zipfolderring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test16_zip_folder.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test16_zip_folder.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 16 - ZIP a folder
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 16: ZIP a folder</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 16: Zipping a folder..."</span>
+
+<span class="c"># Create a folder with files to archive</span>
+quickZipData(<span class="s">"demo16_source.zip"</span>, [
+	[<span class="s">"readme.txt"</span>, <span class="s">"Project readme"</span>],
+	[<span class="s">"src/app.ring"</span>, <span class="s">'? "App"'</span>],
+	[<span class="s">"src/lib/util.ring"</span>, <span class="s">"func util"</span>]
+])
+quickUnzip(<span class="s">"demo16_source.zip"</span>, <span class="s">"demo16_folder"</span>)
+
+<span class="c"># The whole folder</span>
+<span class="k">if</span> quickZipFolder(<span class="s">"demo16_folder.zip"</span>, <span class="s">"demo16_folder"</span>)
+	? <span class="s">"  Created: demo16_folder.zip"</span>
+<span class="k">ok</span>
+
+<span class="c"># The folder under a prefix, plus an empty folder entry</span>
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">addFolder</span>(<span class="s">"demo16_folder"</span>, <span class="s">"backup/project"</span>)
+oZip.<span class="f">addEmptyFolder</span>(<span class="s">"backup/logs"</span>)
+oZip.<span class="f">save</span>(<span class="s">"demo16_prefix.zip"</span>)
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo16_prefix.zip"</span>)
+	<span class="k">for</span> cFile <span class="k">in</span> oReader.<span class="f">fileList</span>()
+		? <span class="s">"    "</span> + cFile
+	<span class="k">next</span>
+	oReader.<span class="f">close</span>()
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test17verifycomparering">test17_verify_compare.ring<a class="anchor" href="#test17verifycomparering">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test17_verify_compare.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test17_verify_compare.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 17 - Verify and compare archives
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 17: Verify and compare archives</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 17: Verify and compare archives..."</span>
+
+quickZipData(<span class="s">"demo17_v1.zip"</span>, [
+	[<span class="s">"readme.txt"</span>, <span class="s">"Version 1"</span>],
+	[<span class="s">"config.ini"</span>, <span class="s">"debug=false"</span>],
+	[<span class="s">"old.txt"</span>, <span class="s">"Removed in version 2"</span>]
+])
+quickZipData(<span class="s">"demo17_v2.zip"</span>, [
+	[<span class="s">"readme.txt"</span>, <span class="s">"Version 2 with more text"</span>],
+	[<span class="s">"config.ini"</span>, <span class="s">"debug=false"</span>],
+	[<span class="s">"new.txt"</span>, <span class="s">"Added in version 2"</span>]
+])
+
+oInfo = <span class="k">new</span> <span class="t">ZipInfo</span>
+? <span class="s">"  Verifying demo17_v1.zip:"</span>
+<span class="k">if</span> oInfo.<span class="f">verify</span>(<span class="s">"demo17_v1.zip"</span>)
+	? <span class="s">"  All files verified!"</span>
+<span class="k">ok</span>
+? <span class="s">""</span>
+oInfo.<span class="f">compare</span>(<span class="s">"demo17_v1.zip"</span>, <span class="s">"demo17_v2.zip"</span>)
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test18modifyarchivering">test18_modify_archive.ring<a class="anchor" href="#test18modifyarchivering">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test18_modify_archive.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test18_modify_archive.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 18 - Modify an archive (read and rewrite)
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 18: Modify an archive (read and rewrite)</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 18: Modify an archive..."</span>
+
+quickZipData(<span class="s">"demo18_original.zip"</span>, [
+	[<span class="s">"config.txt"</span>, <span class="s">"mode=test"</span>],
+	[<span class="s">"data.txt"</span>, <span class="s">"Some data"</span>]
+])
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+oReader.<span class="f">open</span>(<span class="s">"demo18_original.zip"</span>)
+
+oWriter = <span class="k">new</span> <span class="t">ZipWriter</span>
+nCount = oReader.<span class="f">count</span>()
+<span class="k">for</span> nEntry = <span class="n">1</span> <span class="k">to</span> nCount
+	cZipPath = oReader.<span class="f">entryAt</span>(nEntry)[:zipPath]
+	cContent = oReader.<span class="f">contentAt</span>(nEntry)
+	<span class="k">if</span> cZipPath = <span class="s">"config.txt"</span>
+		cContent = <span class="s">"updated=true"</span> + nl + cContent
+	<span class="k">ok</span>
+	oWriter.<span class="f">addData</span>(cZipPath, cContent)
+<span class="k">next</span>
+oWriter.<span class="f">addData</span>(<span class="s">"changelog.txt"</span>, <span class="s">"v1.1 - Updated config"</span>)
+oWriter.<span class="f">save</span>(<span class="s">"demo18_modified.zip"</span>)
+oReader.<span class="f">close</span>()
+
+oReader.<span class="f">open</span>(<span class="s">"demo18_modified.zip"</span>)
+? <span class="s">"  Files: "</span> + oReader.<span class="f">count</span>()
+? <span class="s">"  config.txt:"</span>
+? oReader.<span class="f">content</span>(<span class="s">"config.txt"</span>)
+oReader.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test19methodchainingring">test19_method_chaining.ring<a class="anchor" href="#test19methodchainingring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test19_method_chaining.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test19_method_chaining.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 19 - Method chaining
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 19: Method chaining</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 19: Method chaining..."</span>
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">setComment</span>(<span class="s">"Chained"</span>).<span class="f">addData</span>(<span class="s">"a.txt"</span>, <span class="s">"A"</span>).<span class="f">addData</span>(<span class="s">"b.txt"</span>, <span class="s">"B"</span>).<span class="f">addEmptyFolder</span>(<span class="s">"c"</span>)
+? <span class="s">"  Entries: "</span> + oZip.<span class="f">count</span>()
+
+<span class="c"># Braces give direct access to the object methods</span>
+oZip {
+	addData(<span class="s">"d.txt"</span>, <span class="s">"D"</span>)
+	save(<span class="s">"demo19_chain.zip"</span>)
+}
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo19_chain.zip"</span>)
+	? <span class="s">"  Saved entries: "</span> + oReader.<span class="f">count</span>()
+	? <span class="s">"  Comment: "</span> + oReader.<span class="f">comment</span>()
+	oReader.<span class="f">close</span>()
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="test20entrycommentsring">test20_entry_comments.ring<a class="anchor" href="#test20entrycommentsring">#</a></h3>
+<details class="src"><summary>samples/UsingZipStoreLib/test20_entry_comments.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingZipStoreLib/test20_entry_comments.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	ZipStoreLib Demo 20 - Per-entry comments
+*/</span>
+
+<span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 20: Per-entry comments</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 20: Per-entry comments..."</span>
+
+write(<span class="s">"demo20_report.txt"</span>, <span class="s">"Monthly report"</span>)
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">addDataWithComment</span>(<span class="s">"notes.txt"</span>, <span class="s">"Some notes"</span>, <span class="s">"Written from memory"</span>)
+oZip.<span class="f">addFileWithComment</span>(<span class="s">"report.txt"</span>, <span class="s">"demo20_report.txt"</span>, <span class="s">"Copied from disk"</span>)
+oZip.<span class="f">save</span>(<span class="s">"demo20_comments.zip"</span>)
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"demo20_comments.zip"</span>)
+	<span class="k">for</span> cFile <span class="k">in</span> oReader.<span class="f">fileList</span>()
+		? <span class="s">"  "</span> + cFile + <span class="s">" : "</span> + oReader.<span class="f">entry</span>(cFile)[:comment]
+	<span class="k">next</span>
+	oReader.<span class="f">close</span>()
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<div class="pager"><a href="examples.html"><small>Previous</small>Usage examples</a><a class="next" href="api-functions.html"><small>Next</small>Functions and constants</a></div>
+<footer class="site">ZipStoreLib - ZIP archives for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

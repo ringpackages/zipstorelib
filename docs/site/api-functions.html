@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions and constants · ZipStoreLib</title>
+<meta name="description" content="The quick functions, the utility functions and the constants.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">Z</span>ZipStoreLib<small>ZIP archives for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Usage examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html" class="cur">Functions and constants</a>
+<a href="api-zipwriter.html">ZipWriter</a>
+<a href="api-zipreader.html">ZipReader and ZipInfo</a>
+</nav>
+<main>
+<article>
+<h1>Functions and constants</h1><p class="lead">The quick functions, the utility functions and the constants.</p>
+<h2 id="quick-functions">Quick Functions<a class="anchor" href="#quick-functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>quickZip(cZipFileName, aSourceFiles)</code></td><td>Create a ZIP from files on disk; returns true if the file exists. <code>aSourceFiles</code> is a file name, a list of file names, or a list of <code>[zipPath, localPath]</code> pairs (a file name with an absolute path or <code>..</code> is stored by its base name)</td></tr><tr><td><code>quickZipData(cZipFileName, aDataList)</code></td><td>Create a ZIP from a list of <code>[zipPath, content]</code> pairs</td></tr><tr><td><code>quickZipFolder(cZipFileName, cFolderPath)</code></td><td>Create a ZIP from all files in a folder (recursive); paths are relative to the folder</td></tr><tr><td><code>quickUnzip(cZipFileName, cDestFolder)</code></td><td>Extract all entries to a folder; returns true if every entry was extracted</td></tr></tbody></table></div>
+<h2 id="utility-functions">Utility Functions<a class="anchor" href="#utility-functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>zipCRC32(cData)</code></td><td>Calculate the CRC32 checksum of a string (returns a number)</td></tr><tr><td><code>zipHex8(nValue)</code></td><td>Format a 32-bit number as 8 uppercase hex digits (e.g. <code>414FA339</code>)</td></tr></tbody></table></div>
+<h2 id="constants">Constants<a class="anchor" href="#constants">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>ZIP_METHOD_STORED</code></td><td>0</td><td>No compression (used for all entries written by ZipStoreLib)</td></tr><tr><td><code>ZIP_METHOD_DEFLATE</code></td><td>8</td><td>DEFLATE compression (can appear in archives made by other tools)</td></tr></tbody></table></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="api-zipwriter.html"><small>Next</small>ZipWriter</a></div>
+<footer class="site">ZipStoreLib - ZIP archives for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

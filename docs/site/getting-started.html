@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · ZipStoreLib</title>
+<meta name="description" content="Install the package and create and read a ZIP file.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">Z</span>ZipStoreLib<small>ZIP archives for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="examples.html">Usage examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html">Functions and constants</a>
+<a href="api-zipwriter.html">ZipWriter</a>
+<a href="api-zipreader.html">ZipReader and ZipInfo</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package and create and read a ZIP file.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install zipstorelib from ringpackages</code></pre></div>
+<h2 id="screen-shot">Screen shot<a class="anchor" href="#screen-shot">#</a></h2>
+<figure class="shot"><img src="img/zipstorelib_shot1.png" alt="Screen Shot 1" loading="lazy"><figcaption>Screen Shot 1</figcaption></figure>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start">#</a></h2>
+<h2 id="create-a-zip-file">Create a ZIP File<a class="anchor" href="#create-a-zip-file">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">addData</span>(<span class="s">"hello.txt"</span>, <span class="s">"Hello World!"</span>)
+oZip.<span class="f">addData</span>(<span class="s">"docs/readme.txt"</span>, <span class="s">"Welcome to my project!"</span>)
+oZip.<span class="f">addFile</span>(<span class="s">"images/logo.png"</span>, <span class="s">"logo.png"</span>)
+oZip.<span class="f">save</span>(<span class="s">"output.zip"</span>)</code></pre></div>
+<h2 id="read-a-zip-file">Read a ZIP File<a class="anchor" href="#read-a-zip-file">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+oReader = <span class="k">new</span> <span class="t">ZipReader</span>
+<span class="k">if</span> oReader.<span class="f">open</span>(<span class="s">"output.zip"</span>)
+	? oReader.<span class="f">content</span>(<span class="s">"hello.txt"</span>)      <span class="c"># Output: Hello World!</span>
+	oReader.<span class="f">extractAll</span>(<span class="s">"extracted"</span>)
+	oReader.<span class="f">close</span>()
+<span class="k">ok</span></code></pre></div>
+<h2 id="quick-functions">Quick Functions<a class="anchor" href="#quick-functions">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"zipstorelib.ring"</span>
+
+<span class="c"># Create from data</span>
+quickZipData(<span class="s">"data.zip"</span>, [
+	[<span class="s">"file1.txt"</span>, <span class="s">"Content 1"</span>],
+	[<span class="s">"file2.txt"</span>, <span class="s">"Content 2"</span>]
+])
+
+<span class="c"># Create from files on disk</span>
+quickZip(<span class="s">"files.zip"</span>, [<span class="s">"doc1.txt"</span>, <span class="s">"doc2.txt"</span>])
+
+<span class="c"># Create from folder</span>
+quickZipFolder(<span class="s">"project.zip"</span>, <span class="s">"myproject"</span>)
+
+<span class="c"># Extract all</span>
+quickUnzip(<span class="s">"archive.zip"</span>, <span class="s">"output"</span>)</code></pre></div>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="examples.html"><small>Next</small>Usage examples</a></div>
+<footer class="site">ZipStoreLib - ZIP archives for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

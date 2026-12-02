@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZipWriter · ZipStoreLib</title>
+<meta name="description" content="Create ZIP archives from data, files and folders.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">Z</span>ZipStoreLib<small>ZIP archives for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Usage examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html">Functions and constants</a>
+<a href="api-zipwriter.html" class="cur">ZipWriter</a>
+<a href="api-zipreader.html">ZipReader and ZipInfo</a>
+</nav>
+<main>
+<article>
+<h1>ZipWriter</h1><p class="lead">Create ZIP archives from data, files and folders.</p>
+<h2 id="zipwriter-class">ZipWriter Class<a class="anchor" href="#zipwriter-class">#</a></h2>
+<p>Create ZIP archives. Entries are kept in memory until you call <code>build()</code> or <code>save()</code>.</p>
+<h3 id="adding-entries">Adding Entries<a class="anchor" href="#adding-entries">#</a></h3>
+<p>ZIP paths use forward slashes; backslashes are converted automatically.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addData(cZipPath, cContent)</code></td><td>Add in-memory data</td></tr><tr><td><code>addDataWithComment(cZipPath, cContent, cEntryComment)</code></td><td>Add in-memory data with an entry comment</td></tr><tr><td><code>addFile(cZipPath, cLocalPath)</code></td><td>Add a file from disk (prints a warning and skips it if not found)</td></tr><tr><td><code>addFileWithComment(cZipPath, cLocalPath, cEntryComment)</code></td><td>Add a file from disk with an entry comment</td></tr><tr><td><code>addFolder(cFolderPath, cZipPrefix)</code></td><td>Add all files in a folder recursively, under <code>cZipPrefix</code> (use <code>""</code> for the archive root)</td></tr><tr><td><code>addEmptyFolder(cZipPath)</code></td><td>Add an empty folder entry (a trailing <code>/</code> is added if missing)</td></tr><tr><td><code>setComment(cText)</code></td><td>Set the archive comment</td></tr></tbody></table></div>
+<h3 id="output-and-state">Output and State<a class="anchor" href="#output-and-state">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>build()</code></td><td>Return the ZIP archive as a string</td></tr><tr><td><code>save(cFileName)</code></td><td>Write the ZIP archive to disk; returns true if the file exists</td></tr><tr><td><code>count()</code></td><td>Return the number of entries</td></tr><tr><td><code>fileList()</code></td><td>Return the ZIP paths of the entries</td></tr><tr><td><code>clear()</code></td><td>Remove all entries and the archive comment</td></tr></tbody></table></div>
+<p>The adding methods, <code>setComment()</code> and <code>clear()</code> return <code>self</code>, so they can be chained:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oZip = <span class="k">new</span> <span class="t">ZipWriter</span>
+oZip.<span class="f">setComment</span>(<span class="s">"My Archive"</span>).<span class="f">addData</span>(<span class="s">"a.txt"</span>, <span class="s">"A"</span>).<span class="f">addData</span>(<span class="s">"b.txt"</span>, <span class="s">"B"</span>).<span class="f">save</span>(<span class="s">"ab.zip"</span>)</code></pre></div>
+<p>All entries get the date and time of the <code>build()</code>/<code>save()</code> call.</p>
+<div class="pager"><a href="api-functions.html"><small>Previous</small>Functions and constants</a><a class="next" href="api-zipreader.html"><small>Next</small>ZipReader and ZipInfo</a></div>
+<footer class="site">ZipStoreLib - ZIP archives for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
